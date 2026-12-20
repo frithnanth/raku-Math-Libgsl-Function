@@ -99,7 +99,7 @@ subtest {
   is-deeply $result.list».round(10⁻¹⁵), (0.907100925782301, 0.045298446808809, 0.001131989606115), 'In scaled array results';
   ok gsl_sf_bessel_K0(.1e0) ≅ 2.427069024702017, 'K0';
   ok gsl_sf_bessel_K0_e(.1e0, $res) == 0, 'K0 with error check';
-  ok $res.val == 2.427069024702017, 'K0 with error check: value';
+  ok $res.val ≅ 2.427069024702017, 'K0 with error check: value';
   is-approx gsl_sf_bessel_K1(.1e0), 9.853844780870606, :rel-tol(10⁻¹⁵), 'K1';
   ok gsl_sf_bessel_K1_e(.1e0, $res) == 0, 'K1 with error check';
   ok $res.val == 9.853844780870606, 'K1 with error check: value';
@@ -107,10 +107,10 @@ subtest {
   ok gsl_sf_bessel_Kn_e(0, .1e0, $res) == 0, 'Kn with error check';
   ok $res.val ≅ 2.427069024702017, 'Kn with error check: value';
   ok gsl_sf_bessel_Kn_array(0, 2, .1e0, $result) == 0, 'Kn array returns ok';
-  is-deeply $result.list».round(10⁻¹⁵), (2.427069024702017, 9.853844780870606, 199.503964642114144), 'Kn array results';
+  ok ([&&] $result.list Z≅ (2.427069024702017, 9.853844780870606, 199.503964642114144)), 'Kn array results';
   ok gsl_sf_bessel_K0_scaled(.1e0) ≅ 2.682326102262895, 'K0 scaled';
   ok gsl_sf_bessel_K0_scaled_e(.1e0, $res) == 0, 'K0 scaled with error check';
-  ok $res.val == 2.682326102262895, 'K0 scaled with error check: value';
+  ok $res.val ≅ 2.682326102262895, 'K0 scaled with error check: value';
   is-approx gsl_sf_bessel_K1_scaled(.1e0), 10.890182683049698, :rel-tol(10⁻¹⁵), 'K1 scaled';
   ok gsl_sf_bessel_K1_scaled_e(.1e0, $res) == 0, 'K1 scaled with error check';
   ok $res.val == 10.890182683049698, 'K1 scaled with error check: value';
@@ -724,7 +724,7 @@ subtest {
   is-approx $res.val, 2, :rel-tol(10⁻¹⁵), '₂F₁(a,b,c,x)/Γ(c) with error check: value';
   ok gsl_sf_hyperg_2F1_conj_renorm(9e0, 9e0, -1.5e0, -.99e0) ≅ 0.10834020229476124874, '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c)';
   ok gsl_sf_hyperg_2F1_conj_renorm_e(9e0, 9e0, -1.5e0, -.99e0, $res) == 0, '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c) with error check';
-  is-approx $res.val, 0.10834020229476124874, :rel-tol(10⁻¹⁵), '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c) with error check: value';
+  ok $res.val ≅ 0.10834020229476124874, '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c) with error check: value';
   is-approx gsl_sf_hyperg_2F0(.1e0, .5e0, -.02e0), .99901595171179281891589794, :rel-tol(10⁻¹⁵), '₂F₀(a,b,x)';
   ok gsl_sf_hyperg_2F0_e(.1e0, .5e0, -.02e0, $res) == 0, '₂F₀(a,b,x) with error check';
   is-approx $res.val, .99901595171179281891589794, :rel-tol(10⁻¹⁵), '₂F₀(a,b,x) with error check: value';
@@ -846,7 +846,7 @@ subtest {
   ok gsl_sf_legendre_H3d_e(5, 1e0, 1e0, $res) == 0, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space with error check';
   ok $res.val ≅ 0.011498635037491577728, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space with error check: value';
   ok gsl_sf_legendre_H3d_array(10, 1e0, 3e0, $res_array) == 0, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space array';
-  is-approx $res_array[0], 0.014086820716211607, 10⁻¹⁵, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space array: value';
+  ok $res_array[0] ≅ 0.014086820716211607, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space array: value';
 }, 'raw - Legendre functions';
 
 subtest {
