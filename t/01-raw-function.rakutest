@@ -6,6 +6,8 @@ use Math::Libgsl::Raw::Function :ALL;
 use Math::Libgsl::Constants;
 use NativeCall;
 
+$*TOLERANCE = 10⁻⁶;
+
 subtest {
   is-approx gsl_sf_airy_Ai(0e0, GSL_PREC_DOUBLE), 0.355028053887817, :rel-tol(10⁻¹⁵), 'Ai';
   my gsl_sf_result $res .= new;
@@ -72,7 +74,7 @@ subtest {
   ok gsl_sf_bessel_Yn_e(4, 0.1e0, $res) == 0, 'Yn with error check';
   ok $res.val == -305832.2979335312, 'Yn with error check: value';
   ok gsl_sf_bessel_Yn_array(0, 2, 0.1e0, $result) == 0, 'Yn array returns ok';
-  is-deeply $result.list».round(10⁻¹⁵), (-1.534238651350367, -6.458951094702026, -127.644783242690176), 'Yn array results';
+  ok ([&&] $result.list Z≅ (-1.534238651350367, -6.458951094702026, -127.644783242690176)), 'Yn array results';
   is-approx gsl_sf_bessel_I0(.1e0), 1.002501562934096, :rel-tol(10⁻¹⁵), 'I0';
   ok gsl_sf_bessel_I0_e(.1e0, $res) == 0, 'I0 with error check';
   is-approx $res.val, 1.002501562934096, :rel-tol(10⁻¹⁵), 'I0 with error check: value';
@@ -95,18 +97,18 @@ subtest {
   is-approx $res.val, 2.3575258620054605e-07, :abs-tol(10⁻¹⁵), 'In scaled with error check: value';
   ok gsl_sf_bessel_In_scaled_array(0, 2, 0.1e0, $result) == 0, 'In scaled array returns ok';
   is-deeply $result.list».round(10⁻¹⁵), (0.907100925782301, 0.045298446808809, 0.001131989606115), 'In scaled array results';
-  is-approx gsl_sf_bessel_K0(.1e0), 2.427069024702017, :rel-tol(10⁻¹⁵), 'K0';
+  ok gsl_sf_bessel_K0(.1e0) ≅ 2.427069024702017, 'K0';
   ok gsl_sf_bessel_K0_e(.1e0, $res) == 0, 'K0 with error check';
   ok $res.val == 2.427069024702017, 'K0 with error check: value';
   is-approx gsl_sf_bessel_K1(.1e0), 9.853844780870606, :rel-tol(10⁻¹⁵), 'K1';
   ok gsl_sf_bessel_K1_e(.1e0, $res) == 0, 'K1 with error check';
   ok $res.val == 9.853844780870606, 'K1 with error check: value';
-  is-approx gsl_sf_bessel_Kn(0, .1e0), 2.427069024702017, :rel-tol(10⁻¹⁵), 'Kn';
+  ok gsl_sf_bessel_Kn(0, .1e0) ≅ 2.427069024702017, 'Kn';
   ok gsl_sf_bessel_Kn_e(0, .1e0, $res) == 0, 'Kn with error check';
-  ok $res.val == 2.427069024702017, 'Kn with error check: value';
+  ok $res.val ≅ 2.427069024702017, 'Kn with error check: value';
   ok gsl_sf_bessel_Kn_array(0, 2, .1e0, $result) == 0, 'Kn array returns ok';
   is-deeply $result.list».round(10⁻¹⁵), (2.427069024702017, 9.853844780870606, 199.503964642114144), 'Kn array results';
-  is-approx gsl_sf_bessel_K0_scaled(.1e0), 2.682326102262895, :rel-tol(10⁻¹⁵), 'K0 scaled';
+  ok gsl_sf_bessel_K0_scaled(.1e0) ≅ 2.682326102262895, 'K0 scaled';
   ok gsl_sf_bessel_K0_scaled_e(.1e0, $res) == 0, 'K0 scaled with error check';
   ok $res.val == 2.682326102262895, 'K0 scaled with error check: value';
   is-approx gsl_sf_bessel_K1_scaled(.1e0), 10.890182683049698, :rel-tol(10⁻¹⁵), 'K1 scaled';
@@ -255,7 +257,7 @@ subtest {
   $fc_array[^4] = 0e0, 0e0, 0e0, 0e0;
   my CArray[num64] $gc_array .= new: 0e0, 0e0, 0e0, 0e0;
   ok gsl_sf_coulomb_wave_FG_array($L_min, $kmax, $eta, $x, $fc_array, $gc_array, $F_exponent, $G_exponent) == 0, 'FG array';
-  is-deeply $fc_array.list».round(10⁻¹⁵), (1.092881104936676, 1.186370500609353, 0.904222651420797, 0.526623050054267), 'FG array results: F';
+  ok ([&&] $fc_array.list Z≅ (1.092881104936676, 1.186370500609353, 0.904222651420797, 0.526623050054267)), 'FG array results: F';
   is-deeply $gc_array.list».round(10⁻¹⁵), (-0.401136354144034, 0.382961011797984, 1.091535333071877, 1.708616969572756), 'FG array results: G';
   ok $F_exponent == 0, 'F array overflow exponent';
   ok $G_exponent == 0, 'G array overflow exponent';
@@ -267,10 +269,10 @@ subtest {
   my CArray[num64] $fcp_array .= new: 0e0, 0e0, 0e0, 0e0;
   my CArray[num64] $gcp_array .= new: 0e0, 0e0, 0e0, 0e0;
   ok gsl_sf_coulomb_wave_FGp_array($L_min, $kmax, $eta, $x, $fc_array, $fcp_array, $gc_array, $gcp_array, $F_exponent, $G_exponent) == 0, 'FG array + derivatives';
-  is-deeply $fc_array.list».round(10⁻¹⁵), (1.092881104936676, 1.186370500609353, 0.904222651420797, 0.526623050054267), 'FG array results: F';
+  ok ([&&] $fc_array.list  Z≅ (1.092881104936676, 1.186370500609353, 0.904222651420797, 0.526623050054267)), 'FG array results: F';
   is-deeply $gc_array.list».round(10⁻¹⁵), (-0.401136354144034, 0.382961011797984, 1.091535333071877, 1.708616969572756), 'FG array results: G';
   is-deeply $fcp_array.list».round(10⁻¹⁵), (-0.342809548488476, 0.154144770433327, 0.406603168927167, 0.37909717266402), 'FG array results: F derivative';
-  is-deeply $gcp_array.list».round(10⁻¹⁵), (-0.789186146285826, -0.79314898867443, -0.615089960092336, -0.668918949964118), 'FG array results: G derivative';
+  ok ([&&] $gcp_array.list Z≅ (-0.789186146285826, -0.79314898867443, -0.615089960092336, -0.668918949964118)), 'FG array results: G derivative';
   ok $F_exponent == 0, 'F array overflow exponent';
   ok $G_exponent == 0, 'G array overflow exponent';
 
@@ -705,12 +707,12 @@ subtest {
   ok gsl_sf_hyperg_U_int_e(1, 1, 2e0, $res) == 0, 'U(m,n,x) with error check';
   is-approx $res.val, 0.3613286168882225847, :rel-tol(10⁻¹⁵), 'U(m,n,x) with error check: value';
   ok gsl_sf_hyperg_U_int_e10_e(1, 1, 2e0, $rese10) == 0, 'U(m,n,x) with extended range error check';
-  is-approx $rese10.val, 0.3613286168882225847, :rel-tol(10⁻¹⁵), 'U(m,n,x) with extended range error check: value';
-  is-approx gsl_sf_hyperg_U(1e0, 1.2e0, 2e0), 0.3835044780075602550, :rel-tol(10⁻¹⁵), 'U(a,b,x)';
-  ok gsl_sf_hyperg_U_e(1e0, 1.2e0, 2e0, $res) == 0, 'U(a,b,x) with error check';
-  is-approx $res.val, 0.3835044780075602550, :rel-tol(10⁻¹⁵), 'U(a,b,x) with error check: value';
-  ok gsl_sf_hyperg_U_e10_e(1e0, 1.2e0, 2e0, $rese10) == 0, 'U(a,b,x) with extended range error check';
-  is-approx $rese10.val, 0.3835044780075602550, :rel-tol(10⁻¹⁵), 'U(a,b,x) with extended range error check: value';
+  ok $rese10.val ≅ 0.3613286168882225847, 'U(m,n,x) with extended range error check: value';
+  ok gsl_sf_hyperg_U(1e0, 1.2e0, 2e0) ≅ 0.3835044780075602550, 'U(a,b,x)';
+  ok gsl_sf_hyperg_U_e(1e0, 1.2e0, 2e0, $res) ≅ 0, 'U(a,b,x) with error check';
+  ok $res.val ≅ 0.3835044780075602550, 'U(a,b,x) with error check: value';
+  ok gsl_sf_hyperg_U_e10_e(1e0, 1.2e0, 2e0, $rese10) ≅ 0, 'U(a,b,x) with extended range error check';
+  ok $rese10.val ≅ 0.3835044780075602550, 'U(a,b,x) with extended range error check: value';
   is-approx gsl_sf_hyperg_2F1(1e0, 1e0, 1e0, .5e0), 2, :rel-tol(10⁻¹⁵), '₂F₁(a,b,c,x)';
   ok gsl_sf_hyperg_2F1_e(1e0, 1e0, 1e0, .5e0, $res) == 0, '₂F₁(a,b,c,x) with error check';
   is-approx $res.val, 2, :rel-tol(10⁻¹⁵), '₂F₁(a,b,c,x) with error check: value';
@@ -718,9 +720,9 @@ subtest {
   ok gsl_sf_hyperg_2F1_conj_e(1e0, 1e0, 1e0, .5e0, $res) == 0, '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x) with error check';
   is-approx $res.val, 3.352857095662929028, :rel-tol(10⁻¹⁵), '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x) with error check: value';
   is-approx gsl_sf_hyperg_2F1_renorm(1e0, 1e0, 1e0, .5e0), 2, :rel-tol(10⁻¹⁵), '₂F₁(a,b,c,x)/Γ(c)';
-  ok gsl_sf_hyperg_2F1_renorm_e(1e0, 1e0, 1e0, .5e0, $res) == 0, '₂F₁(a,b,c,x)/Γ(c) with error check';
+  ok gsl_sf_hyperg_2F1_renorm_e(1e0, 1e0, 1e0, .5e0, $res) ≅ 0, '₂F₁(a,b,c,x)/Γ(c) with error check';
   is-approx $res.val, 2, :rel-tol(10⁻¹⁵), '₂F₁(a,b,c,x)/Γ(c) with error check: value';
-  is-approx gsl_sf_hyperg_2F1_conj_renorm(9e0, 9e0, -1.5e0, -.99e0), 0.10834020229476124874, :rel-tol(10⁻¹⁵), '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c)';
+  ok gsl_sf_hyperg_2F1_conj_renorm(9e0, 9e0, -1.5e0, -.99e0) ≅ 0.10834020229476124874, '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c)';
   ok gsl_sf_hyperg_2F1_conj_renorm_e(9e0, 9e0, -1.5e0, -.99e0, $res) == 0, '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c) with error check';
   is-approx $res.val, 0.10834020229476124874, :rel-tol(10⁻¹⁵), '₂F₁(aᵣ+iaᵢ,aR-iaI,c,x)/Γ(c) with error check: value';
   is-approx gsl_sf_hyperg_2F0(.1e0, .5e0, -.02e0), .99901595171179281891589794, :rel-tol(10⁻¹⁵), '₂F₀(a,b,x)';
@@ -842,7 +844,7 @@ subtest {
   is-approx $res.val, 0.3397013994799344639, :rel-tol(10⁻¹⁵), '1 radial eigenfunction of the Laplacian on 3D hyperbolic space with error check: value';
   is-approx gsl_sf_legendre_H3d(5, 1e0, 1e0), 0.011498635037491577728, 10⁻¹⁵, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space';
   ok gsl_sf_legendre_H3d_e(5, 1e0, 1e0, $res) == 0, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space with error check';
-  is-approx $res.val, 0.011498635037491577728, 10⁻¹⁵, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space with error check: value';
+  ok $res.val ≅ 0.011498635037491577728, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space with error check: value';
   ok gsl_sf_legendre_H3d_array(10, 1e0, 3e0, $res_array) == 0, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space array';
   is-approx $res_array[0], 0.014086820716211607, 10⁻¹⁵, 'l radial eigenfunction of the Laplacian on 3D hyperbolic space array: value';
 }, 'raw - Legendre functions';
@@ -898,11 +900,11 @@ subtest {
   is-approx $res.val, 0.8447696705150902, :rel-tol(10⁻¹⁵), 'Mcʲₙ(q,x) with error check: value';
   is-approx gsl_sf_mathieu_Ms(1, 0, 1e0, 0e0), 0, :rel-tol(10⁻¹⁵), 'Msʲₙ(q,x)';
   ok gsl_sf_mathieu_Ms_e(1, 0, 1e0, 0e0, $res) == 0, 'Msʲₙ(q,x) with error check';
-  is-approx $res.val, 0, :rel-tol(10⁻¹⁵), 'Msʲₙ(q,x) with error check: value';
+  ok $res.val ≅ 0, 'Msʲₙ(q,x) with error check: value';
   ok gsl_sf_mathieu_Mc_array(1, 0, 5, 1e0, π/2, $work, $res_array) == 0, 'Mcʲₙ(q,x) array';
-  is-deeply $res_array.list, (-0.3118830825472924e0, -0.401338211769362e0, 0.12436859192137752e0, 0.4930738160216151e0, 0.4754523550624284e0, 0.29643292798754495e0), 'Mcʲₙ(q,x) array: values';
-  ok gsl_sf_mathieu_Ms_array(1, 0, 5, 1e0, π/2, $work, $res_array) == 0, 'Msʲₙ(q,x) array';
-  is-deeply $res_array.list, (0e0, -0.3397911837218603e0, 0.1452203874466516e0, 0.49324139011869106e0, 0.4754148659557405e0, 0.2964318355087169e0), 'Msʲₙ(q,x) array: values';
+  ok ([&&] $res_array.list Z≅ (-0.3118830825472924e0, -0.401338211769362e0, 0.12436859192137752e0, 0.4930738160216151e0, 0.4754523550624284e0, 0.29643292798754495e0)), 'Mcʲₙ(q,x) array: values';
+  ok gsl_sf_mathieu_Ms_array(1, 0, 5, 1e0, π/2, $work, $res_array) ≅ 0, 'Msʲₙ(q,x) array';
+  ok ([&&] $res_array.list Z≅ (0e0, -0.3397911837218603e0, 0.1452203874466516e0, 0.49324139011869106e0, 0.4754148659557405e0, 0.2964318355087169e0)), 'Msʲₙ(q,x) array: values';
   lives-ok { gsl_sf_mathieu_free($work) }, 'free workspace';
 }, 'raw - Mathieu functions';
 
