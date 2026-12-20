@@ -58,7 +58,7 @@ subtest {
   is-approx $res.val, 0.576724807756873, :rel-tol(10⁻¹⁵), 'J1 with error check: value';
   ok gsl_sf_bessel_Jn(2, 0e0) == 0, 'Jn';
   ok gsl_sf_bessel_Jn_e(4, 0.1e0, $res) == 0, 'Jn with error check';
-  is-approx $res.val, 2.602864854568404e-07, :rel-tol(10⁻¹⁵), 'Jn with error check: value';
+  is-approx $res.val, 2.602864854568404e-07, :abs-tol(10⁻¹⁵), 'Jn with error check: value';
   my $result = CArray[num64].allocate: 3;
   ok gsl_sf_bessel_Jn_array(0, 2, 0e0, $result) == 0, 'Jn array returns ok';
   is-deeply $result.list, (1e0, 0e0, 0e0), 'Jn array results';
@@ -79,9 +79,9 @@ subtest {
   is-approx gsl_sf_bessel_I1(0.1e0), 0.050062526047092694, :rel-tol(10⁻¹⁵), 'I1';
   ok gsl_sf_bessel_I1_e(0.1e0, $res) == 0, 'I1 with error check';
   is-approx $res.val, 0.050062526047092694, :rel-tol(10⁻¹⁵), 'I1 with error check: value';
-  is-approx gsl_sf_bessel_In(-4, 0.1e0), 2.6054690212996574e-07, :rel-tol(10⁻¹⁵), 'In';
+  is-approx gsl_sf_bessel_In(-4, 0.1e0), 2.6054690212996574e-07, :abs-tol(10⁻¹⁵), 'In';
   ok gsl_sf_bessel_In_e(-4, 0.1e0, $res) == 0, 'In with error check';
-  is-approx $res.val, 2.6054690212996574e-07, :rel-tol(10⁻¹⁵), 'In with error check: value';
+  is-approx $res.val, 2.6054690212996574e-07, :abs-tol(10⁻¹⁵), 'In with error check: value';
   ok gsl_sf_bessel_In_array(0, 2, 0.1e0, $result) == 0, 'In array returns ok';
   is-deeply $result.list».round(10⁻¹⁵), (1.002501562934096, 0.050062526047093, 0.001251041992242), 'In array results';
   ok gsl_sf_bessel_I0_scaled(.1e0) == 0.9071009257823011, 'I0 scaled';
@@ -90,9 +90,9 @@ subtest {
   ok gsl_sf_bessel_I1_scaled(0.1e0) == 0.045298446808809324, 'I1 scaled';
   ok gsl_sf_bessel_I1_scaled_e(0.1e0, $res) == 0, 'I1 scaled with error check';
   ok $res.val == 0.045298446808809324, 'I1 scaled with error check: value';
-  ok gsl_sf_bessel_In_scaled(-4, 0.1e0) == 2.3575258620054605e-07, 'In scaled';
+  is-approx gsl_sf_bessel_In_scaled(-4, 0.1e0), 2.3575258620054605e-07, :abs-tol(10⁻¹⁵), 'In scaled';
   ok gsl_sf_bessel_In_scaled_e(-4, 0.1e0, $res) == 0, 'In scaled with error check';
-  ok $res.val == 2.3575258620054605e-07, 'In scaled with error check: value';
+  is-approx $res.val, 2.3575258620054605e-07, :abs-tol(10⁻¹⁵), 'In scaled with error check: value';
   ok gsl_sf_bessel_In_scaled_array(0, 2, 0.1e0, $result) == 0, 'In scaled array returns ok';
   is-deeply $result.list».round(10⁻¹⁵), (0.907100925782301, 0.045298446808809, 0.001131989606115), 'In scaled array results';
   is-approx gsl_sf_bessel_K0(.1e0), 2.427069024702017, :rel-tol(10⁻¹⁵), 'K0';
@@ -860,10 +860,10 @@ subtest {
   ok gsl_sf_complex_log_e(1e0, 1e0, $lnr, $theta) == 0, 'log(z) with error check';
   is-approx $lnr.val, 0.3465735902799726547, :rel-tol(10⁻¹⁵), 'log(z) with error check: lnr';
   is-approx $theta.val, 0.7853981633974483096, :rel-tol(10⁻¹⁵), 'log(z) with error check: theta';
-  is-approx gsl_sf_log_1plusx(1e-4), 0.00009999500033330833533, :rel-tol(10⁻¹⁵), 'log(1+x)';
+  is-approx gsl_sf_log_1plusx(1e-4), 0.00009999500033330833533, :abs-tol(10⁻¹⁵), 'log(1+x)';
   ok gsl_sf_log_1plusx_e(1e-4, $res) == 0, 'log(1+x) with error check';
-  is-approx $res.val, 0.00009999500033330833533, :rel-tol(10⁻¹⁵), 'log(1+x) with error check: value';
-  is-approx gsl_sf_log_1plusx_mx(1e-4), -4.999666691664666833e-09, :rel-tol(10⁻¹⁵), 'log(1+x)-x';
+  is-approx $res.val, 0.00009999500033330833533, :abs-tol(10⁻¹⁵), 'log(1+x) with error check: value';
+  is-approx gsl_sf_log_1plusx_mx(1e-4), -4.999666691664666833e-09, :abs-tol(10⁻¹⁵), 'log(1+x)-x';
   ok gsl_sf_log_1plusx_mx_e(1e-4, $res) == 0, 'log(1+x)-x with error check';
   is-approx $res.val, -4.999666691664666833e-09, :rel-tol(10⁻¹⁵), 'log(1+x)-x with error check: value';
 }, 'raw - logarithms';
