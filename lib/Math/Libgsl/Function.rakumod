@@ -1,6 +1,6 @@
 use v6;
 
-unit module Math::Libgsl::Function:ver<0.0.4>:auth<zef:FRITH>;
+unit module Math::Libgsl::Function:ver<0.0.5>:auth<zef:FRITH>;
 
 use NativeCall;
 use Math::Libgsl::Raw::Function :ALL;
