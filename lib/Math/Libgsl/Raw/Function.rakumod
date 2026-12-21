@@ -3,9 +3,10 @@ use v6;
 unit module Math::Libgsl::Raw::Function:ver<0.0.4>:auth<zef:FRITH>;
 
 use NativeCall;
+use Math::Libgsl::Constants;
 
 sub LIB {
-  run('/sbin/ldconfig', '-p', :chomp, :out).out.slurp(:close).split("\n").grep(/^ \s+ libgsl\.so\. \d+ /).sort.head.comb(/\S+/).head;
+  $DYLIB-LOC
 }
 
 class gsl_sf_result is repr('CStruct') is export {
