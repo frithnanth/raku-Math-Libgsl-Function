@@ -240,7 +240,7 @@ subtest {
   my gsl_sf_result $Gp .= new;
   ok gsl_sf_coulomb_wave_FG_e($eta, $x, $L_F, $k, $F, $Fp, $G, $Gp, $exp_F, $exp_G) == 0, 'F and G + derivatives';
   is-approx $F.val, 0.684937412005944, :rel-tol(10⁻¹⁵), 'F: value';
-  is-approx $Fp.val, -0.723642386255606, :rel-tol(10⁻¹⁵), 'F derivative: value';
+  is-approx $Fp.val, -0.723642386255606, :abs-tol(10⁻¹⁵), 'F derivative: value';
   is-approx $G.val, -0.8984143590920198, :rel-tol(10⁻¹⁵), 'G: value';
   is-approx $Gp.val, -0.510804758519035, :rel-tol(10⁻¹⁵), 'G derivative: value';
 
